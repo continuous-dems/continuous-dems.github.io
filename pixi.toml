@@ -5,7 +5,7 @@ platforms = ["linux-64", "osx-64", "win-64"]
 version = "0.1.0"
 
 [tasks.render]
-cmd = "myst build --strict --html"
+cmd = "myst build --strict --html --debug"
 
 [tasks.preview]
 cmd = "myst start"
