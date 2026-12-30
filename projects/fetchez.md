@@ -73,13 +73,14 @@ name: terrain-subset
 modules:
   - module: remote_subset
     args:
+      url: https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/3627/1615.tif
       source_name: terrain
       backend: raster
       band: 1
       datatype: raster
 ```
 
-
+Save the bundle as `~/.fetchez/modules/bundles/terrain_subset.yaml`, then access it like any other data source:
 
 ```python
 import fetchez
