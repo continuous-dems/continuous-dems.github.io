@@ -12,4 +12,3 @@ cmd = "myst start"
 
 [dependencies]
 mystmd = ">=1.8.1,<2"
-nodejs = "22.*"

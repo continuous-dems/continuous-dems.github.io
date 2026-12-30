@@ -79,7 +79,7 @@ modules:
       datatype: raster
 ```
 
-Save the bundle as `~/.fetchez/modules/bundles/terrain_subset.yaml`, then access it like any other data source:
+
 
 ```python
 import fetchez
