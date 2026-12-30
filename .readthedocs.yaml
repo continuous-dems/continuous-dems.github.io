@@ -6,10 +6,13 @@ build:
     python: "latest"
   jobs:
     create_environment:
+      - mkdir -p $HOME/.local/bin
       - curl -fsSL https://pixi.sh/install.sh | PIXI_BIN_DIR=$HOME/.local/bin PIXI_NO_PATH_UPDATE=1 bash
     install:
+      - export PATH="$HOME/.local/bin:$PATH"
       - pixi install --locked -e docs
     build:
       html:
+        - export PATH="$HOME/.local/bin:$PATH"
         - mkdir -p $READTHEDOCS_OUTPUT/html
         - pixi run --locked -e docs render $READTHEDOCS_OUTPUT/html
