@@ -5,6 +5,7 @@ build:
   os: "ubuntu-lts-latest"
   tools:
     python: "latest"
+    nodejs: "22"
   jobs:
     create_environment:
       - mkdir -p $HOME/.local/bin
