@@ -50,9 +50,9 @@ Zulip Chat
 
 ---
 
-**Fetchez** is a robust, highly modular and extensible Python framework designed to orchestrate complex geospatial data engineering workflows.
+**Fetchez** is an open-source, extensible Python framework for discovering, retrieving, caching and processing geospatial data.
 
-Originally developed as the core fetching engine for the [CUDEM](https://github.com/ciresdem/cudem) project, Fetchez has evolved into a standalone geospatial ETL platform. It seamlessly retrieves Bathymetry, Topography, Imagery, and Oceanographic data from dozens of global repositories (NOAA, USGS, Copernicus, ESA) and processes it on the fly.
+Fetchez provides a common foundation to compose, configure, access, process and connect geospatial data into reusable declarative workflows using standard building blocks from the **command line**, **Python**, or **YAML**.
 
 ---
 
@@ -66,41 +66,26 @@ files = fetchez.get("charts", region=[-120, -118, 33, 34], hooks=['unzip', 'file
 ```
 
 
-## Define reusable YAML data Bundles:
+## Compose reusable YAML data Bundles:
 
 ```yaml
-name: grav_and_bath
-description: >
-  Some fast bathymetry data sources.
+name: terrain-subset
 modules:
-  - module: margrav
+  - module: remote_subset
     args:
-      weight: .01
-  - module: nos_hydro
-    args:
-      datatype: "xyz"
-      weight: .35
-    hooks:
-      - name: unzip
-      - name: set_datatype
-        args:
-          data_type: "nos_xyz"
-  - module: charts
-    args:
-      weight: .15
-    hooks:
-      - name: unzip
-      - name: filename_filter
-        args:
-          match: ".000"
-          stage: "file"
-      - name: set_datatype
-        args:
-          data_type: "charts_000"
+      url: https://elevation-tiles-prod.s3.amazonaws.com/geotiff/12/3627/1615.tif
+      source_name: terrain
+      backend: raster
+      band: 1
+      datatype: raster
 ```
 
+Save the bundle as `~/.fetchez/modules/bundles/terrain_subset.yaml`, then access it like any other data source:
+
 ```python
-# Fetch the custom bundle
-files = fetchez.get("grav_and_bath", region=[-120, -118, 33, 34])
+import fetchez
+
+files = fetchez.get("terrain-subset", region="Mt. Fuji")
 ```
+
 :::::
