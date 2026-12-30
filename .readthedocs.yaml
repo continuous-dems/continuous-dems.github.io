@@ -12,6 +12,7 @@ build:
     - "asdf install pixi latest"
     - "asdf global pixi latest"
 
+    - "pixi install --locked -e docs"
     - "pixi run --locked -e docs render"
     - "mkdir --parents $READTHEDOCS_OUTPUT/html/"
     - "mv _build/html/* $READTHEDOCS_OUTPUT/html/."
