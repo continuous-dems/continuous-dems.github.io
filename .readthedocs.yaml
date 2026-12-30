@@ -1,60 +1,60 @@
-# version: 2
-
-# build:
-#   os: ubuntu-24.04
-#   tools:
-#     nodejs: "22"
-
-#   commands:
-#     # Report the build environment
-#     - node --version
-#     - npm --version
-
-#     # Install a fixed version of MyST
-#     - npm install --global mystmd@1.8.1
-
-#     # Verify the installation
-#     - myst --version
-
-#     # Build with diagnostic logging
-#     - myst --debug build --strict --html
-
-#     # Publish the generated website
-#     - mkdir -p "$READTHEDOCS_OUTPUT/html"
-#     - cp -r _build/html/. "$READTHEDOCS_OUTPUT/html/"
-
-#     # Clean up intermediate build files
-#     - rm -rf _build
-
 version: 2
 
 build:
   os: ubuntu-24.04
-
   tools:
-    python: "3.12"
     nodejs: "22"
 
   commands:
-    - asdf plugin add pixi
-    - asdf install pixi latest
-    - asdf global pixi latest
-    - pixi --version
+    # Report the build environment
+    - node --version
+    - npm --version
 
-    # Explicitly install the environment
-    - pixi install --locked
+    # Install a fixed version of MyST
+    - npm install --global mystmd@1.8.1
 
-    # Verify the installed dependencies
-    - pixi run --locked node --version
-    - pixi run --locked myst --version
+    # Verify the installation
+    - myst --version
 
-    # Build the website
-    - pixi run --locked myst --debug build --strict --html
+    # Build with diagnostic logging
+    - myst --debug build --strict --html
 
-    # Publish
+    # Publish the generated website
     - mkdir -p "$READTHEDOCS_OUTPUT/html"
     - cp -r _build/html/. "$READTHEDOCS_OUTPUT/html/"
+
+    # Clean up intermediate build files
     - rm -rf _build
+
+# version: 2
+
+# build:
+#   os: ubuntu-24.04
+
+#   tools:
+#     python: "3.12"
+#     nodejs: "22"
+
+#   commands:
+#     - asdf plugin add pixi
+#     - asdf install pixi latest
+#     - asdf global pixi latest
+#     - pixi --version
+
+#     # Explicitly install the environment
+#     - pixi install --locked
+
+#     # Verify the installed dependencies
+#     - pixi run --locked node --version
+#     - pixi run --locked myst --version
+
+#     # Build the website
+#     - pixi run --locked myst --debug build --strict --html
+
+#     # Publish
+#     - mkdir -p "$READTHEDOCS_OUTPUT/html"
+#     - cp -r _build/html/. "$READTHEDOCS_OUTPUT/html/"
+#     - rm -rf _build
 
 # version: 2
 
