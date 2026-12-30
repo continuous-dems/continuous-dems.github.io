@@ -26,25 +26,25 @@ The following projects are the Continuous DEMs core libraries and tools, choose 
 :::{grid-item-card}
 :header: ![](/assets/images/fetchez-logo.svg) fetchez
 :link: projects/fetchez.md
-Fetch, download and process geospatial datasets.
+Compose. Fetch. Deliver.
 :::
 
 :::{grid-item-card}
 :header: ![](/assets/images/transformez-logo.svg) transformez
 :link: projects/transformez.md
-Vertically transform and reproject DEMs.
+Global vertical datum transformations, simplified.
 :::
 
 :::{grid-item-card}
 :header: ![](/assets/images/globato-logo.svg) globato
 :link: projects/globato.md
-Generate seamless, multi-source, multi-resolution DEMs.
+Seamless, multi-source, multi-resolution Digital Elevation Models.
 :::
 
 :::{grid-item-card}
 :header: ![](/assets/images/ivert-logo.svg) ivert
 :link: projects/ivert.md
-Validate DEM vertical accuracy against IceSat2 measurements and detect artifacts.
+ICESat-2 Validation of Elevations Reporting Tool.
 :::
 
 ::::

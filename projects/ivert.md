@@ -50,8 +50,6 @@ Zulip Chat
 
 ---
 
-ICESat-2 Validation of Elevations Reporting Tool
-
 **IVERT** validates Digital Elevation Models (DEMs) by comparing their elevations against ICESat-2 satellite photon data. It supports topographic, bathymetric, and mixed coastal DEMs, runs fully offline on any machine, and handles vertical datum conversions automatically.
 
 ---

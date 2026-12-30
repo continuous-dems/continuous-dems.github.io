@@ -50,9 +50,9 @@ Zulip Chat
 
 ---
 
-**Transformez** is a standalone Python engine for converting geospatial data between vertical datums.
+**Transformez** builds and applies vertical transformations across geodetic, tidal, and model-based height references, from local datums to global surfaces.
 
-Built with `fetchez` to use the latest available transformations, transformez performs vertical transformations utilizing various sources such as VDatum, FES, Proj, and more.
+Transformez resolves your input and output references, computes the optimal geodetic pathway on the fly, and generates **spatially varying shift grids**. Where regional models end, Transformez continues across open ocean and inland using global proxies, coastal blending, and meter-based inland decay.
 
 ```console
 $ transformez grid -R loc:"new orleans" -E 3s -I mllw -O 5703 --preview
