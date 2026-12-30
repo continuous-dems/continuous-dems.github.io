@@ -12,5 +12,7 @@ build:
       - export PATH="$HOME/.local/bin:$PATH" && pixi install --locked
     build:
       html:
+        - export PATH="$HOME/.local/bin:$PATH" && pixi run --locked render
         - mkdir -p $READTHEDOCS_OUTPUT/html
-        - export PATH="$HOME/.local/bin:$PATH" && pixi run --locked render $READTHEDOCS_OUTPUT/html
+        - mv _build/html/* $READTHEDOCS_OUTPUT/html/
+        - rm -rf _build
